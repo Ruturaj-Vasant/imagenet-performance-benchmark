@@ -2,6 +2,24 @@
 
 This repo contains a reproducible micro‑benchmark suite to compare deep learning training performance across environments (local Apple M‑series, cloud CPU, and NVIDIA GPUs) on a standardized Tiny‑ImageNet workload. It also includes roofline modeling and a LaTeX report template with figures and analysis.
 
+## Results
+
+One training epoch on Tiny-ImageNet with the same script on three machines: an Apple M3 Pro GPU (MPS), a cloud CPU (GCP e2-standard-4) and an NVIDIA Tesla T4. Batch size was 128 (64 for SqueezeNet, which hit NaNs at 128). Numbers are from the [report](Report/report.pdf), Tables 3 and 8.
+
+| Model | T4 train (img/s) | M3 Pro train (img/s) | CPU train (img/s) | T4 vs CPU | T4 vs M3 Pro |
+|---|---:|---:|---:|---:|---:|
+| ResNet-18 | 315.7 | 110.1 | 8.9 | 35.5× | 2.87× |
+| MobileNetV2 | 250.5 | 99.6 | 11.7 | 21.4× | 2.51× |
+| ResNet-50 | 98.5 | 50.6 | 3.4 | 29.2× | 1.93× |
+| SqueezeNet 1.1 | 346.6 | 178.0 | 24.3 | 14.2× | 1.95× |
+
+What the roofline analysis shows:
+- **Arithmetic intensity decides the GPU gain.** MobileNetV2 and SqueezeNet sit on the memory-bandwidth slope and gain the least. ResNet-50, with the most compute per byte, is the only model that climbs toward the T4's compute roof, reaching about 1.3 TFLOPs, about 16% of peak.
+- **The M3 Pro lands between the CPU and the T4:** 7–15× faster than the CPU. The T4 is 1.9–2.9× faster than the M3 Pro, consistent with its higher memory bandwidth and more mature CUDA kernels.
+- **The cloud CPU is memory-bound on every model,** including ResNet-50.
+
+![Roofline, Tesla T4](results/roofline_device_cuda.png)
+
 ## Contents
 - `imagenet/main.py` — PyTorch ImageNet trainer (short representative runs; FP32 by default).
 - `imagenet/prepare_tiny_imagenet.py` — Convert Tiny‑ImageNet into ImageFolder layout.
