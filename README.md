@@ -21,13 +21,13 @@ What the roofline analysis shows:
 ![Roofline, Tesla T4](results/roofline_device_cuda.png)
 
 ## Contents
-- `imagenet/main.py` — PyTorch ImageNet trainer (short representative runs; FP32 by default).
-- `imagenet/prepare_tiny_imagenet.py` — Convert Tiny‑ImageNet into ImageFolder layout.
-- `scripts/run_benchmarks.sh` — Run 1‑epoch benchmarks for several models and log to CSV.
-- `scripts/gcp_benchmark.sh` — Turnkey pipeline for a fresh GCP VM (data prep + runs + CSVs).
-- `scripts/performance_monitor.py` — Collect runtime, FLOPs (via thop), memory/process info.
-- `scripts/plot_roofline.py` — Generate device and model roofline figures from CSVs.
-- `Report/report.tex` — LaTeX report with tables/figures and ready‑to‑fill narrative.
+- `imagenet/main.py`: PyTorch ImageNet trainer (short representative runs; FP32 by default).
+- `imagenet/prepare_tiny_imagenet.py`: Convert Tiny‑ImageNet into ImageFolder layout.
+- `scripts/run_benchmarks.sh`: Run 1‑epoch benchmarks for several models and log to CSV.
+- `scripts/gcp_benchmark.sh`: Turnkey pipeline for a fresh GCP VM (data prep + runs + CSVs).
+- `scripts/performance_monitor.py`: Collect runtime, FLOPs (via thop), memory/process info.
+- `scripts/plot_roofline.py`: Generate device and model roofline figures from CSVs.
+- `Report/report.tex`: LaTeX report with tables/figures and ready‑to‑fill narrative.
 
 ## Quick Start
 
